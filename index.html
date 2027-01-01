@@ -177,6 +177,7 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
+const API_BASE = "https://f1.rustix.me:25169";
 const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 let S = null;          // состояние с сервера
 let received = 0;      // когда получено
@@ -195,7 +196,6 @@ function toast(text) {
   toast.timer = setTimeout(() => $("toast").style.display = "none", 2500);
 }
 
-// API сервера Rustix: адрес и порт из панели хостинга.
 // Запросы идут строго по очереди
 function call(action, data = {}) {
   queue = queue.then(async () => {
@@ -204,7 +204,7 @@ function call(action, data = {}) {
       data = { count: sending, presses: presses.splice(0, 60) };
     }
     try {
-      const res = await fetch("https://f1.rustix.me:25169/api", {
+      const res = await fetch(`${API_BASE}/api`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...data, action, initData: tg ? tg.initData : "" }),
