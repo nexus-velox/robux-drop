@@ -6,11 +6,22 @@
 <title>Мини-приложение</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-  :root { --violet: #8b5cf6; --card: #4c1d95; --line: #6d28d9; --soft: #d8c7ff; }
+  :root { --bg: #2e1065; --text: #fff; --accent: #8b5cf6; --head: #5b21b6; --card: #4c1d95;
+          --line: #6d28d9; --soft: #d8c7ff; --nav: #3b0f7a; --off: #5f4b8b; --glow: #c4b5fd;
+          --head-text: #fff; --track: rgba(255,255,255,.18); --fill: #e9d5ff; }
+  body[data-theme="white"] { --bg: #fff; --text: #1f2937; --accent: #4b5563; --head: #e5e7eb; --card: #f3f4f6;
+          --line: #d1d5db; --soft: #6b7280; --nav: #f9fafb; --off: #b6bcc6; --glow: #9ca3af;
+          --head-text: #111827; --track: rgba(0,0,0,.1); --fill: #374151; }
+  body[data-theme="dark"] { --bg: #0b0b0f; --text: #f4f4f5; --accent: #3f3f46; --head: #18181b; --card: #1c1c22;
+          --line: #3f3f46; --soft: #a1a1aa; --nav: #131318; --off: #2a2a30; --glow: #71717a;
+          --fill: #e4e4e7; }
+  body[data-theme="red"] { --bg: #450a0a; --accent: #ef4444; --head: #991b1b; --card: #7f1d1d;
+          --line: #b91c1c; --soft: #fecaca; --nav: #5f0f0f; --off: #8a4a4a; --glow: #fca5a5;
+          --fill: #fee2e2; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  body { margin: 0; min-height: 100vh; color: #fff; font-family: system-ui, sans-serif;
-         background: #2e1065; text-align: center; user-select: none; }
-  header { background: linear-gradient(135deg, var(--violet), #5b21b6); padding: 14px 18px 16px;
+  body { margin: 0; min-height: 100vh; color: var(--text); font-family: system-ui, sans-serif;
+         background: var(--bg); text-align: center; user-select: none; }
+  header { color: var(--head-text); background: var(--head); padding: 14px 18px 16px;
            border-radius: 0 0 28px 28px; }
   #balance { font-size: 36px; font-weight: 800; }
   main { padding: 14px 14px 100px; max-width: 480px; margin: 0 auto; }
@@ -28,47 +39,47 @@
     animation: shine 3s linear infinite; }
   @keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
-  .bar { height: 12px; background: rgba(255,255,255,.18); border-radius: 6px; overflow: hidden; margin: 6px 0; }
+  .bar { height: 12px; background: var(--track); border-radius: 6px; overflow: hidden; margin: 6px 0; }
   .bar i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .4s linear;
-           background: linear-gradient(90deg, #a855f7, #e9d5ff); }
+           background: var(--fill); }
 
   #tap { width: 220px; height: 220px; margin: 6px auto 14px; display: block; border-radius: 50%;
          border: 10px solid var(--line); cursor: pointer; touch-action: manipulation; color: #fff;
          font-size: 66px; font-weight: 900;
-         background: radial-gradient(circle at 35% 30%, #c4b5fd, var(--violet) 50%, #4c1d95);
-         box-shadow: 0 0 45px rgba(168, 85, 247, .7); transition: transform .08s, filter .2s; }
+         background: radial-gradient(circle at 35% 30%, var(--glow), var(--accent) 50%, var(--card));
+         box-shadow: 0 0 40px var(--glow); transition: transform .08s, filter .2s; }
   #tap:active { transform: scale(.94); }
   #tap.wait { filter: brightness(.8); }
   #cool { width: 140px; height: 6px; margin: 0 auto 14px; }
   #cool i { transition: none; }
-  .plus { position: fixed; pointer-events: none; font-size: 24px; font-weight: 800; color: #fff;
+  .plus { position: fixed; pointer-events: none; font-size: 24px; font-weight: 800; color: var(--text);
           animation: up .7s ease-out forwards; }
   @keyframes up { to { transform: translateY(-80px); opacity: 0; } }
 
   .card { background: var(--card); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
   .card.me { background: var(--line); outline: 2px solid var(--soft); }
   .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left; }
-  .btn { border: 0; border-radius: 12px; padding: 11px 14px; background: var(--violet); color: #fff;
+  .btn { border: 0; border-radius: 12px; padding: 11px 14px; background: var(--accent); color: #fff;
          font-weight: 700; font-size: 14px; }
   .btn.wide { width: 100%; margin-top: 10px; }
-  .btn:disabled { background: #5f4b8b; color: #cbbdea; }
+  .btn:disabled { background: var(--off); color: #eee; }
   .btn:disabled::after { display: none; }
   .switch { display: flex; gap: 6px; margin-bottom: 12px; }
-  .switch .btn { flex: 1; background: var(--card); }
-  .switch .btn.active { background: var(--violet); }
+  .switch .btn { flex: 1; background: var(--card); color: var(--text); }
+  .switch .btn.active { background: var(--accent); color: #fff; }
   input { width: 100%; padding: 12px; margin-top: 8px; border-radius: 12px; border: 2px solid var(--line);
-          background: #3b0f7a; color: #fff; font-size: 16px; user-select: text; }
+          background: var(--nav); color: var(--text); font-size: 16px; user-select: text; }
   input::placeholder { color: var(--soft); }
   #refLink { word-break: break-all; user-select: text; font-size: 13px; color: var(--soft); }
-  #avatar { width: 84px; height: 84px; margin: 0 auto 8px; border-radius: 50%; background: var(--violet);
-            font-size: 36px; line-height: 84px; }
+  #avatar { width: 84px; height: 84px; margin: 0 auto 8px; border-radius: 50%; background: var(--accent);
+            font-size: 36px; line-height: 84px; color: #fff; }
 
   nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; gap: 2px; padding: 8px 4px;
-        background: #3b0f7a; border-top: 1px solid var(--line); z-index: 2; }
+        background: var(--nav); border-top: 1px solid var(--line); z-index: 2; }
   nav button { flex: 1; min-width: 0; border: 0; border-radius: 12px; padding: 8px 0; background: none;
                color: var(--soft); font-size: 10px; font-weight: 700; transition: background .25s; }
-  nav button.active { background: var(--violet); color: #fff; }
-  #toast { position: fixed; left: 16px; right: 16px; bottom: 90px; background: #fff; color: #2e1065;
+  nav button.active { background: var(--accent); color: #fff; }
+  #toast { position: fixed; left: 16px; right: 16px; bottom: 90px; background: var(--text); color: var(--bg);
            border-radius: 12px; padding: 12px; display: none; z-index: 3; font-weight: 700; }
 </style>
 </head>
@@ -91,8 +102,8 @@
   </section>
 
   <section id="tasks">
-    <h2>Задания спонсоров</h2>
-    <div id="sponsors"></div>
+    <h2>Задания</h2>
+    <div id="taskList"></div>
   </section>
 
   <section id="forge">
@@ -140,6 +151,7 @@
     </div>
     <div class="card row"><span>Приглашено друзей</span><b id="friendsTotal">0</b></div>
     <div class="card row"><span>Засчитано</span><b id="refs">0</b></div>
+    <div class="card row"><span id="percentText">С выплат друзей</span><b id="refEarned">0 R$</b></div>
     <div id="friendList"></div>
   </section>
 
@@ -160,6 +172,20 @@
     <div class="card row"><span>Telegram ID</span><b id="userId">—</b></div>
     <div class="card row"><span>Всего тапов</span><b id="taps">0</b></div>
     <div class="card row"><span>Заданий выполнено</span><b id="doneCount">0</b></div>
+    <div class="card">
+      <b>🎟 Купон</b>
+      <input id="coupon" maxlength="32" placeholder="Введите код" autocapitalize="characters">
+      <button class="btn wide shine" id="redeem">Активировать</button>
+    </div>
+    <div class="card">
+      <b>🎨 Тема</b>
+      <div class="switch" style="margin:10px 0 0">
+        <button class="btn" data-set-theme="white">Белая</button>
+        <button class="btn" data-set-theme="dark">Тёмная</button>
+        <button class="btn" data-set-theme="purple">Фиолет.</button>
+        <button class="btn" data-set-theme="red">Красная</button>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -177,11 +203,23 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
-// Адрес бота приходит в ссылке от самого бота. Принимаем только адреса туннелей,
+// Адрес бота приходит в ссылке от бота. Если приложение открыто из профиля бота,
+// ссылки нет, и адрес читается из api.json. Принимаем только адреса туннелей,
 // чтобы чужая ссылка не могла отправить данные игрока на посторонний сервер
-const param = new URLSearchParams(location.search).get("api") || "";
 const TUNNEL = /^https:\/\/[a-z0-9.-]+\.(trycloudflare\.com|lhr\.life|pinggy\.link|pinggy-free\.link|free\.pinggy\.net)$/;
-const API_BASE = TUNNEL.test(param) ? param : "";
+const param = new URLSearchParams(location.search).get("api") || "";
+let apiBase = TUNNEL.test(param) ? param : "";
+
+async function getApi() {
+  if (!apiBase) {
+    try {
+      const res = await fetch("api.json?t=" + Date.now(), { cache: "no-store" });
+      const url = (await res.json()).api;
+      if (TUNNEL.test(url)) apiBase = url;
+    } catch (e) {}
+  }
+  return apiBase;
+}
 const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 let S = null;          // состояние с сервера
 let received = 0;      // когда получено
@@ -208,8 +246,9 @@ function call(action, data = {}) {
       data = { count: sending, presses: presses.splice(0, 60) };
     }
     try {
-      if (!API_BASE) { toast("Откройте приложение через /start в боте"); return; }
-      const res = await fetch(`${API_BASE}/api`, {
+      const base = await getApi();
+      if (!base) { sending = 0; toast("Откройте приложение через /start в боте"); return; }
+      const res = await fetch(`${base}/api`, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ...data, action, initData: tg ? tg.initData : "" }),
@@ -222,6 +261,7 @@ function call(action, data = {}) {
       sending = 0;
       renderLists(); render();
     } catch (e) {
+      if (!param) apiBase = "";      // адрес мог смениться: прочитаем api.json заново
       if (action === "tap") pending += sending;
       sending = 0;
       toast("Нет связи с ботом");
@@ -280,6 +320,22 @@ function el(tag, className, text) {
   return node;
 }
 
+const HEADER = { purple: ["#5b21b6", "#2e1065"], white: ["#e5e7eb", "#ffffff"],
+                 dark: ["#18181b", "#0b0b0f"], red: ["#991b1b", "#450a0a"] };
+let shownTheme = "";
+
+function applyTheme(theme) {
+  if (theme === shownTheme || !HEADER[theme]) return;
+  shownTheme = theme;
+  document.body.dataset.theme = theme;
+  document.querySelectorAll("[data-set-theme]").forEach((n) =>
+    n.classList.toggle("active", n.dataset.setTheme === theme));
+  if (tg && tg.isVersionAtLeast("6.1")) {
+    tg.setHeaderColor(HEADER[theme][0]);
+    tg.setBackgroundColor(HEADER[theme][1]);
+  }
+}
+
 function renderTop() {
   if (!tops) return;
   const data = tops[topKind];
@@ -295,12 +351,15 @@ function renderTop() {
 function renderLists() {
   if (!S) return;
   renderTop();
+  applyTheme(S.theme);
+  $("percentText").textContent = S.ref_percent + "% с выплат друзей";
+  $("refEarned").textContent = money(S.ref_earned) + " R$";
   $("regenInfo").textContent = "Уровень " + S.regen_lvl + ": полная за " + S.regen / 60 + " мин";
   $("delayInfo").textContent = "Уровень " + S.delay_lvl + ": " + S.delay + " мс";
   renderUpgrade($("upRegen"), S.regen_lvl);
   renderUpgrade($("upDelay"), S.delay_lvl);
   $("refReward").textContent = "+" + S.ref_reward + " R$ и +" + S.ref_diamonds + " 💎 за друга";
-  $("refRule").textContent = "Друг засчитывается после " + S.ref_taps + " тапов";
+  $("refRule").textContent = "Друг засчитывается после " + S.ref_taps + " тапов. Плюс " + S.ref_percent + "% с его выплат";
   $("refLink").textContent = S.ref_link || "Ссылка появится, когда бот подключится к Telegram";
   $("refs").textContent = S.refs;
   $("friendsTotal").textContent = S.friends_total;
@@ -319,27 +378,29 @@ function renderLists() {
   $("withdrawInfo").textContent = S.withdraw_on
     ? "Минимум " + S.min_withdraw + " R$. Заявки проверяются вручную" : "Вывод пока не настроен";
   $("send").disabled = !S.withdraw_on;
-  $("doneCount").textContent = S.sponsors.filter((s) => s.done).length + " из " + S.sponsors.length;
+  $("doneCount").textContent = S.tasks.filter((t) => t.done).length + " из " + S.tasks.length;
 
-  $("sponsors").replaceChildren(...S.sponsors.map((s) => {
+  $("taskList").replaceChildren(...S.tasks.map((t) => {
     const card = el("div", "card row"), info = el("div"), buttons = el("div", "row");
-    info.append(el("b", "", s.title), el("br"), el("small", "", "+" + s.reward + " R$"));
-    if (!s.done) {
+    const goal = t.type === "taps" ? Number(t.target) : 0;
+    const progress = goal ? " · " + Math.min(S.taps, goal) + "/" + goal : "";
+    info.append(el("b", "", t.title), el("br"), el("small", "", "+" + t.reward + " R$" + (t.done ? "" : progress)));
+    if (!t.done && t.type === "channel") {
       const open = el("button", "btn shine", "Открыть");
       open.onclick = () => {
-        const url = "https://t.me/" + s.channel.replace("@", "");
+        const url = "https://t.me/" + t.target.replace("@", "");
         if (tg && tg.initData) tg.openTelegramLink(url); else window.open(url);
       };
       buttons.append(open);
     }
-    const check = el("button", "btn", s.done ? "Готово ✓" : "Проверить");
-    check.disabled = s.done;
-    check.onclick = () => call("sponsor", { channel: s.channel });
+    const check = el("button", "btn", t.done ? "Готово ✓" : goal ? "Забрать" : "Проверить");
+    check.disabled = t.done || (goal > 0 && S.taps < goal);
+    check.onclick = () => call("task", { key: t.key });
     buttons.append(check);
     card.append(info, buttons);
     return card;
   }));
-  if (!S.sponsors.length) $("sponsors").append(el("div", "card", "Спонсоры скоро появятся"));
+  if (!S.tasks.length) $("taskList").append(el("div", "card", "Задания скоро появятся"));
 
   $("history").replaceChildren(...S.history.map((h) => {
     const card = el("div", "card row");
@@ -392,6 +453,16 @@ $("copy").onclick = () => {
   navigator.clipboard.writeText(S.ref_link)
     .then(() => toast("Ссылка скопирована"), () => toast("Выделите ссылку и скопируйте"));
 };
+$("redeem").onclick = () => {
+  const code = $("coupon").value.trim();
+  if (code) call("coupon", { code });
+};
+document.querySelectorAll("[data-set-theme]").forEach((button) => {
+  button.onclick = () => {
+    applyTheme(button.dataset.setTheme);
+    call("theme", { theme: button.dataset.setTheme });
+  };
+});
 $("send").onclick = () => {
   flush();
   call("withdraw", { roblox_id: $("robloxId").value, amount: $("amount").value });
@@ -410,7 +481,6 @@ document.querySelectorAll("nav button").forEach((button) => {
 if (tg) {
   tg.ready();
   tg.expand();
-  if (tg.isVersionAtLeast("6.1")) { tg.setHeaderColor("#8b5cf6"); tg.setBackgroundColor("#2e1065"); }
   if (tg.isVersionAtLeast("7.7")) tg.disableVerticalSwipes();
 }
 if (user) {
@@ -418,10 +488,13 @@ if (user) {
   $("userId").textContent = user.id;
   $("avatar").textContent = user.first_name[0];
 }
+applyTheme("purple");
 setInterval(flush, 1000);
 setInterval(render, 200);
 document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
 call("state");
+// Если первый запрос не прошёл, пробуем ещё раз
+setInterval(() => { if (!S) call("state"); }, 5000);
 </script>
 </body>
 </html>
