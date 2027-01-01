@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Мини-приложение</title>
-<script src="/tg.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
   :root { --violet: #8b5cf6; --card: #4c1d95; --line: #6d28d9; --soft: #d8c7ff; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -177,7 +177,11 @@
 <script>
 const $ = (id) => document.getElementById(id);
 const tg = window.Telegram && window.Telegram.WebApp;
-const API_BASE = "https://f1.rustix.me:25169";
+// Адрес бота приходит в ссылке от самого бота. Принимаем только адреса туннелей,
+// чтобы чужая ссылка не могла отправить данные игрока на посторонний сервер
+const param = new URLSearchParams(location.search).get("api") || "";
+const TUNNEL = /^https:\/\/[a-z0-9.-]+\.(trycloudflare\.com|lhr\.life|pinggy\.link|pinggy-free\.link|free\.pinggy\.net)$/;
+const API_BASE = TUNNEL.test(param) ? param : "";
 const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 let S = null;          // состояние с сервера
 let received = 0;      // когда получено
@@ -204,6 +208,7 @@ function call(action, data = {}) {
       data = { count: sending, presses: presses.splice(0, 60) };
     }
     try {
+      if (!API_BASE) { toast("Откройте приложение через /start в боте"); return; }
       const res = await fetch(`${API_BASE}/api`, {
         method: "POST",
         headers: { "content-type": "application/json" },
